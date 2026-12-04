@@ -1,0 +1,1 @@
+import {session} from '@/modules/auth/session';import {redirect} from 'next/navigation';import Settings from './settings';export default async function Page(){if(!await session())redirect('/login');return <Settings/>;}

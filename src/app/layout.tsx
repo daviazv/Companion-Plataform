@@ -1,0 +1,1 @@
+import {Theme} from './theme';import './globals.css';import './companion.css';import './inbox.css';import {brand} from '@/config/brand';import type {ReactNode} from 'react';export const metadata={title:brand.name,description:brand.tagline};export default function Layout({children}:{children:ReactNode}){return <html lang="pt-BR"><body><Theme/>{children}</body></html>}

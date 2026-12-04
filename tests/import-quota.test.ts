@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {importAllowance,importPeriod,importFileCount} from '../src/modules/import/policy.ts';
+test('import quota rejects exhausted, invalid and missing limits',()=>{assert.equal(importAllowance(1,0),true);for(const [limit,used] of [[1,1],[0,0],[undefined,0],[5,-1],[5,NaN],[5,1.5]])assert.equal(importAllowance(limit,used),false)});
+test('import quota is isolated by subscription or UTC month',()=>{const now=new Date('2026-12-31T23:59:59Z');assert.equal(importPeriod(now),'free:2026-12');assert.equal(importPeriod(new Date(+now+1000)),'free:2027-01');assert.equal(importPeriod(now,'sub1'),'paid:sub1')});
+test('a batch accepts one to five files only',()=>{for(const n of [1,5])assert.equal(importFileCount(n),true);for(const n of [0,6,1.5,'3',null])assert.equal(importFileCount(n),false)});

@@ -1,0 +1,3 @@
+import { sameOrigin } from '@/modules/security/origin';
+import {session} from '@/modules/auth/session';import {reconcile,publicOrder} from '@/modules/billing/service';import {z} from 'zod';
+export async function POST(r:Request,{params}:{params:Promise<{id:string}>}){const s=await session();if(!s)return new Response(null,{status:401});if(!sameOrigin(r))return new Response(null,{status:403});const {id}=await params;if(!z.string().uuid().safeParse(id).success)return new Response(null,{status:404});try{const order=await reconcile(id,s.user.id);return order?Response.json(publicOrder(order)):new Response(null,{status:404});}catch{return new Response('Não foi possível consultar o pagamento',{status:502});}}

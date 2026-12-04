@@ -1,0 +1,3 @@
+export const ratePolicies={chat:{limit:20,seconds:60},personality:{limit:5,seconds:60},summary:{limit:4,seconds:60},reminder:{limit:20,seconds:60},search:{limit:30,seconds:60},messageMutation:{limit:30,seconds:60},groupManagement:{limit:15,seconds:60},groupMessage:{limit:50,seconds:60}} as const;
+export type RateScope=keyof typeof ratePolicies;
+export function rateWindow(scope:RateScope,now:number){const p=ratePolicies[scope],size=p.seconds*1000,start=Math.floor(now/size)*size;return {start:new Date(start),expires:new Date(start+size),retryAfter:Math.max(1,Math.ceil((start+size-now)/1000)),limit:p.limit};}

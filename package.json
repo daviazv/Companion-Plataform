@@ -1,0 +1,56 @@
+{
+  "name": "companion-platform",
+  "version": "0.33.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "db:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/setup.mjs",
+    "account:delete": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/delete-account.mjs",
+    "billing:reconcile": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/reconcile.mjs",
+    "check:production": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/preflight.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "lint": "eslint src",
+    "test:browser": "node tests/browser.mjs",
+    "chat:maintenance": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/chat-maintenance.mjs",
+    "memory:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/setup-embeddings.mjs",
+    "check:services": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/check-services.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@js-temporal/polyfill": "0.5.1",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "better-auth": "^1.7.29",
+    "iconsax-react": "^0.0.8",
+    "mongodb": "6.21",
+    "motion": "^12.0.0",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.3",
+    "openai": "^7.69.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^16.5.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "playwright": "^1.65.2",
+    "smtp-server": "3.21.9",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}

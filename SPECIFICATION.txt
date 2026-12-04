@@ -1,0 +1,1348 @@
+Desenvolvimento de uma plataforma de namoradas virtuais com inteligência artificial
+
+1. Visão geral do projeto
+
+Desenvolva uma plataforma web completa, moderna, responsiva e open source de namoradas virtuais baseadas em inteligência artificial.
+
+A plataforma deverá permitir que usuários criem, personalizem, compartilhem e conversem com namoradas virtuais que possuam personalidade própria, memória persistente, comportamento dinâmico e estilos naturais de comunicação.
+
+O projeto será apresentado em uma competição de desenvolvimento, na qual serão avaliadas a originalidade, qualidade técnica, criatividade, inovação e utilidade.
+
+Não desenvolva apenas uma interface conectada a uma API de inteligência artificial. Desenvolva um produto completo, com identidade visual própria, arquitetura sólida, funcionalidades reais e diferenciais técnicos.
+
+O nome da plataforma ainda será definido. Centralize todas as configurações de branding para facilitar sua alteração posteriormente.
+
+---
+
+2. Diretrizes de design e experiência do usuário
+
+A identidade visual deverá ser moderna, minimalista, sofisticada e profissional, sem a aparência genérica de interfaces produzidas por inteligência artificial.
+
+Antes de implementar qualquer página, pesquise referências visuais, estruturas, componentes e fluxos de plataformas reais.
+
+Referências de produtos
+
+- Character.AI — descoberta e criação de personagens.
+- Replika — personalização e relacionamento virtual.
+- WhatsApp — experiência de conversação.
+- Telegram — organização de conversas e configurações.
+- Discord — comunidade, perfis e interações.
+- Linear — organização visual, componentes e consistência.
+- ChatGPT — gerenciamento de conversas e configurações.
+
+Não copie integralmente nenhuma dessas plataformas. Utilize-as como referências para desenvolver uma experiência original.
+
+Bibliotecas e referências de componentes
+
+Pesquise, selecione e utilize componentes existentes de qualidade disponíveis em:
+
+- https://21st.dev/
+- https://ui.shadcn.com/
+- https://reactbits.dev/
+- https://www.kibo-ui.com/
+- https://motion.dev/
+- https://www.radix-ui.com/
+
+Utilize componentes reais dessas bibliotecas quando forem adequados. Não apenas mencione as bibliotecas ou tente reproduzir superficialmente seus componentes.
+
+Verifique as licenças dos componentes utilizados, garantindo sua compatibilidade com a distribuição open source do projeto.
+
+Iconografia obrigatória
+
+Utilize exclusivamente Iconsax como biblioteca principal de ícones da interface.
+
+- Utilize variantes Linear, Bold e Bulk conforme o contexto.
+- Mantenha consistência no tamanho e espessura dos ícones.
+- Substitua os ícones Lucide presentes em componentes importados por equivalentes Iconsax.
+- Não utilize emojis como substitutos de ícones de interface.
+- Verifique a biblioteca React disponível e sua licença antes da instalação.
+
+Regras visuais
+
+- Não utilize gradientes roxos genéricos.
+- Não abuse de efeitos de glow.
+- Não coloque badges decorativas em todos os elementos.
+- Não transforme todas as seções em cards.
+- Não utilize textos desnecessários para preencher espaços.
+- Não utilize glassmorphism excessivo.
+- Não aplique bordas arredondadas exageradas.
+- Não utilize animações apenas por decoração.
+- Não desenvolva páginas com estruturas repetitivas.
+- Evite o aspecto de templates genéricos de SaaS.
+- Desenvolva uma identidade visual reconhecível.
+
+Experiência do usuário
+
+Implemente:
+
+- Tema claro e escuro.
+- Layout mobile-first.
+- Navegação responsiva.
+- Animações discretas e funcionais.
+- Skeletons durante carregamentos.
+- Estados de carregamento em botões.
+- Estados vazios cuidadosamente desenvolvidos.
+- Tratamento de erros.
+- Modais acessíveis.
+- Dropdowns, tooltips, popovers e drawers.
+- Feedback visual em todas as operações.
+- Navegação por teclado.
+- Suporte a preferências de movimento reduzido.
+
+Cada página deverá possuir uma estrutura adequada à sua finalidade.
+
+---
+
+3. Arquitetura tecnológica
+
+Utilize uma arquitetura moderna, modular, segura e preparada para expansão.
+
+Stack recomendada
+
+- Next.js com App Router.
+- React.
+- TypeScript em modo strict.
+- Tailwind CSS.
+- Shadcn/ui.
+- Iconsax.
+- Motion.
+- PostgreSQL.
+- Drizzle ORM.
+- pgvector para memória semântica, quando necessário.
+- Redis para filas, cache e rate limiting, quando necessário.
+- Better Auth ou solução equivalente.
+- Zod para validação de dados.
+- Cloudflare R2 para armazenamento de imagens.
+- Docker e Docker Compose.
+- SDK OpenAI para integração com Kafox.
+- SDK oficial ou API REST da Z.PAY.
+
+Evite adicionar dependências desnecessárias. A arquitetura deve permitir que desenvolvedores executem o projeto localmente sem contratar serviços caros.
+
+Organização sugerida
+
+src/
+├── app/
+│   ├── (public)/
+│   ├── (auth)/
+│   ├── (platform)/
+│   ├── admin/
+│   └── api/
+├── components/
+│   ├── ui/
+│   ├── chat/
+│   ├── companions/
+│   ├── community/
+│   ├── billing/
+│   └── layouts/
+├── modules/
+│   ├── auth/
+│   ├── companions/
+│   ├── personalities/
+│   ├── conversations/
+│   ├── memory/
+│   ├── community/
+│   ├── subscriptions/
+│   ├── payments/
+│   └── moderation/
+├── engines/
+│   ├── personality/
+│   ├── memory/
+│   ├── conversation/
+│   ├── behavior/
+│   └── import/
+├── integrations/
+│   ├── kafox/
+│   ├── zpay/
+│   └── storage/
+├── database/
+├── hooks/
+├── config/
+├── types/
+└── utils/
+
+A estrutura apresentada é uma referência arquitetural, podendo ser aprimorada conforme as necessidades reais.
+
+---
+
+4. Páginas da plataforma
+
+Páginas públicas
+
+- Página inicial.
+- Explorar personalidades.
+- Página individual de personalidade.
+- Planos e preços.
+- Sobre o projeto.
+- Perguntas frequentes.
+- Contato e suporte.
+- Termos de uso.
+- Política de privacidade.
+- Política de cookies.
+- Diretrizes da comunidade.
+- Login.
+- Cadastro.
+- Recuperação de senha.
+
+Área autenticada
+
+- Minhas namoradas.
+- Conversas.
+- Criar namorada.
+- Importar personalidade.
+- Editar personalidade.
+- Comunidade.
+- Favoritos.
+- Minhas publicações.
+- Notificações.
+- Perfil.
+- Configurações.
+- Minha assinatura.
+- Consumo de tokens.
+- Histórico de pagamentos.
+- Gerenciamento de memórias.
+
+Área administrativa
+
+- Visão geral.
+- Gerenciamento de usuários.
+- Gerenciamento de personagens.
+- Moderação de publicações.
+- Denúncias.
+- Planos e benefícios.
+- Modelos de inteligência artificial.
+- Consumo de tokens.
+- Pagamentos.
+- Cupons.
+- Configurações gerais.
+- Logs de auditoria.
+- Status das integrações.
+
+---
+
+5. Autenticação e contas
+
+Implemente um sistema completo de autenticação.
+
+- Cadastro com e-mail, username e senha.
+- Login com e-mail ou username.
+- Autenticação com Google.
+- Autenticação com Discord.
+- Verificação de e-mail.
+- Recuperação de senha.
+- Gerenciamento de sessões.
+- Alteração de senha.
+- Exclusão de conta.
+- Exportação de dados pessoais.
+- Controle de dispositivos conectados.
+- Proteção contra abuso e tentativas automatizadas.
+
+No cadastro, apresente um onboarding breve para configurar preferências e conhecer as principais funcionalidades.
+
+O cadastro deve exigir aceitação dos termos de uso, política de privacidade e confirmação de idade mínima de 18 anos.
+
+---
+
+6. Criação de namoradas virtuais
+
+O usuário deverá possuir três métodos principais para criar sua namorada virtual.
+
+6.1. Criação manual
+
+Disponibilize um fluxo de criação organizado em etapas, evitando um formulário gigantesco.
+
+Identidade
+
+- Nome.
+- Avatar.
+- Banner.
+- Idade fictícia adulta.
+- Descrição.
+- História.
+- Ocupação fictícia.
+- Interesses.
+- Hobbies.
+- Gostos e preferências.
+
+Personalidade
+
+- Carinhosa.
+- Extrovertida.
+- Introvertida.
+- Sarcástica.
+- Brincalhona.
+- Romântica.
+- Tímida.
+- Confiante.
+- Reservada.
+- Engraçada.
+- Inteligente.
+- Espontânea.
+
+Permita combinar características e adicionar descrições personalizadas, sem limitar a personalidade a opções predefinidas.
+
+Estilo de comunicação
+
+- Idioma.
+- Gírias.
+- Abreviações.
+- Apelidos.
+- Uso de emojis.
+- Uso de maiúsculas.
+- Pontuação.
+- Tamanho das mensagens.
+- Frequência de mensagens consecutivas.
+- Estilo de humor.
+- Formalidade.
+- Expressões recorrentes.
+
+Comportamento
+
+- Preferência por conversas curtas ou longas.
+- Frequência de perguntas.
+- Maneira de demonstrar carinho.
+- Temas de conversa.
+- Rotina fictícia.
+- Mensagens espontâneas opcionais.
+- Horários permitidos para notificações.
+- Limites de interação configuráveis.
+
+Disponibilize uma área de testes para experimentar a personalidade antes de finalizar sua criação.
+
+6.2. Criação por inteligência artificial
+
+Permita que o usuário descreva, em linguagem natural, como deseja que sua namorada virtual seja.
+
+Exemplo:
+
+«Quero uma garota divertida, sarcástica, que goste de jogos e programação, utilize muitas gírias brasileiras e escreva mensagens curtas.»
+
+A IA deverá transformar essa descrição em um perfil estruturado, editável e consistente.
+
+6.3. Criação a partir de conversas
+
+Esta será uma das principais funcionalidades e diferenciais técnicos do projeto.
+
+Permita importar:
+
+- Prints do WhatsApp.
+- Prints do Instagram.
+- Prints do Telegram.
+- Prints do Discord.
+- Conversas exportadas em TXT.
+- Arquivos JSON compatíveis.
+- Imagens PNG, JPG e WEBP.
+
+O usuário poderá anexar diversas imagens e arquivos em uma única importação.
+
+O objetivo será criar uma personagem fictícia inspirada em padrões de comunicação encontrados em conversas autorizadas.
+
+---
+
+7. Motor de importação de personalidade
+
+Desenvolva um módulo próprio denominado Personality Import Engine.
+
+O processamento deverá seguir as seguintes etapas:
+
+Etapa 1 — Importação
+
+- Upload múltiplo de arquivos.
+- Pré-visualização das imagens.
+- Ordenação de conversas.
+- Validação de formatos.
+- Limites de tamanho e quantidade.
+- Indicadores de progresso.
+
+Etapa 2 — Extração de mensagens
+
+Utilize modelos multimodais compatíveis com a Kafox ou OCR local como alternativa.
+
+O sistema deverá:
+
+- Identificar mensagens e balões.
+- Diferenciar os participantes.
+- Reconhecer a ordem das mensagens.
+- Identificar horários quando relevantes.
+- Reconhecer emojis e abreviações.
+- Permitir selecionar qual participante servirá de referência.
+- Permitir corrigir erros de interpretação.
+
+Etapa 3 — Anonimização
+
+Remova ou substitua:
+
+- Nomes reais.
+- Números de telefone.
+- Endereços.
+- Usernames.
+- Informações financeiras.
+- Informações íntimas ou sensíveis.
+- Outros dados identificáveis.
+
+Exija autorização das pessoas envolvidas para processar conversas privadas.
+
+Não permita utilizar a funcionalidade para criar imitações identificáveis de pessoas reais sem consentimento, incluindo namoradas e ex-namoradas.
+
+Etapa 4 — Análise de comunicação
+
+Analise padrões observáveis de escrita:
+
+- Vocabulário.
+- Gírias.
+- Expressões recorrentes.
+- Frequência de risadas.
+- Uso de emojis.
+- Pontuação.
+- Tamanho das mensagens.
+- Informalidade.
+- Estrutura das frases.
+- Maneiras de demonstrar carinho.
+- Humor.
+- Sarcasmo.
+- Tendência a enviar mensagens consecutivas.
+
+Não apresente inferências psicológicas como fatos. Mostre características estimadas a partir das amostras fornecidas.
+
+Etapa 5 — Construção da personalidade
+
+Transforme os resultados em uma estrutura JSON validada, contendo:
+
+- Traços de personalidade fictícia.
+- Regras de comunicação.
+- Padrões de escrita.
+- Vocabulário preferencial.
+- Comportamentos permitidos.
+- Exemplos sintéticos de respostas.
+- Limites e preferências.
+
+Não utilize mensagens privadas originais como exemplos públicos.
+
+Etapa 6 — Revisão
+
+Apresente uma interface para revisar e editar os resultados antes da criação.
+
+Permita comparar diferentes respostas sintéticas para verificar se a personalidade está de acordo com o estilo desejado.
+
+Etapa 7 — Finalização
+
+Salve apenas os dados necessários à personalidade.
+
+Exclua os arquivos originais e os textos intermediários após o processamento, conforme a política de retenção informada ao usuário.
+
+Não utilize esses dados para treinamento de modelos sem consentimento específico.
+
+Personagens derivados de conversas privadas devem permanecer privados por padrão. A publicação somente poderá ocorrer após anonimização, revisão e confirmação dos direitos necessários.
+
+---
+
+8. Sistema de conversas
+
+A experiência de conversação deverá se aproximar de um aplicativo de mensagens real, e não de uma interface de assistente de inteligência artificial tradicional.
+
+Layout desktop
+
+- Sidebar de navegação.
+- Lista de conversas.
+- Área principal de mensagens.
+- Painel opcional de informações da namorada.
+- Acesso rápido às configurações e memórias.
+
+Layout mobile
+
+- Lista de conversas em tela própria.
+- Chat em tela cheia.
+- Cabeçalho compacto.
+- Composer fixado na parte inferior.
+- Informações da namorada acessíveis por modal ou drawer.
+- Navegação adequada para dispositivos móveis.
+
+Funcionalidades
+
+- Envio e recebimento de mensagens.
+- Respostas em streaming.
+- Indicador de digitação.
+- Respostas divididas em múltiplas mensagens.
+- Horários das mensagens.
+- Responder mensagens específicas.
+- Editar mensagens.
+- Excluir mensagens.
+- Regenerar respostas.
+- Copiar mensagens.
+- Buscar mensagens antigas.
+- Anexar imagens.
+- Reagir a mensagens.
+- Fixar conversas.
+- Arquivar conversas.
+- Silenciar notificações.
+- Reiniciar conversas.
+- Exportar histórico.
+- Interromper geração.
+- Tratamento de falhas com opção de tentar novamente.
+
+Não exiba informações técnicas do modelo no meio das mensagens, exceto em áreas específicas de configuração ou diagnóstico.
+
+A interface deve deixar claro que a personagem é uma inteligência artificial fictícia.
+
+---
+
+9. Personality Engine
+
+Desenvolva um motor modular responsável por manter a consistência das personalidades.
+
+O motor deverá construir o contexto de cada requisição utilizando:
+
+- Identidade da personagem.
+- Personalidade.
+- Estilo de comunicação.
+- Preferências.
+- História fictícia.
+- Contexto recente.
+- Memórias relevantes.
+- Estado narrativo.
+- Configurações do usuário.
+- Limites de segurança.
+
+Evite prompts gigantescos e repetitivos.
+
+Utilize estruturas de dados validadas e componha o prompt dinamicamente conforme a necessidade de cada conversa.
+
+Implemente versionamento de personalidades, permitindo atualizar uma personagem sem destruir suas configurações anteriores.
+
+Conteúdos importados, mensagens dos usuários e personalidades públicas devem ser tratados como dados não confiáveis, evitando que instruções inseridas nesses conteúdos comprometam o sistema.
+
+---
+
+10. Memory Engine
+
+Desenvolva um sistema próprio de memória persistente.
+
+A namorada virtual poderá lembrar de informações compartilhadas pelo usuário, como:
+
+- Nome e apelidos.
+- Aniversário.
+- Hobbies.
+- Gostos.
+- Projetos.
+- Objetivos.
+- Preferências.
+- Conversas anteriores.
+- Acontecimentos mencionados.
+- Informações relevantes para futuras conversas.
+
+Tipos de memória
+
+Memória de curto prazo: mensagens recentes necessárias para manter a continuidade da conversa.
+
+Memória de longo prazo: informações importantes extraídas de conversas anteriores.
+
+Memória semântica: recuperação de informações relacionadas ao assunto atual.
+
+Memória resumida: resumos de conversas extensas para reduzir consumo de tokens.
+
+Gerenciamento
+
+O usuário poderá:
+
+- Visualizar memórias armazenadas.
+- Editar memórias.
+- Excluir memórias.
+- Fixar informações importantes.
+- Desativar a memorização automática.
+- Limpar todas as memórias.
+- Controlar quais informações podem ser utilizadas.
+
+Não envie todo o histórico ao modelo em cada mensagem.
+
+Utilize recuperação seletiva, resumos e limites de contexto para reduzir custos e melhorar a qualidade das respostas.
+
+As memórias devem ser completamente isoladas entre usuários e entre suas respectivas namoradas.
+
+---
+
+11. Behavior Engine
+
+Desenvolva um motor de comportamento fictício para tornar as interações menos mecânicas.
+
+Funcionalidades
+
+- Variações naturais no tom das mensagens.
+- Estado narrativo contextual.
+- Rotinas fictícias.
+- Interesses recorrentes.
+- Eventos narrativos opcionais.
+- Mensagens espontâneas.
+- Lembretes solicitados pelo usuário.
+- Datas comemorativas.
+- Respostas divididas em mensagens consecutivas.
+
+As rotinas e estados emocionais devem ser apresentados como elementos de simulação.
+
+Mensagens espontâneas devem ser opcionais, possuir limites de frequência e respeitar horários silenciosos.
+
+Não implemente mecanismos de dependência emocional, chantagem, culpa pela ausência do usuário ou pressão para adquirir planos.
+
+---
+
+12. Comunidade de personalidades
+
+Desenvolva uma área na qual usuários possam publicar e descobrir personalidades criadas pela comunidade.
+
+Página de exploração
+
+- Personalidades populares.
+- Novidades.
+- Mais utilizadas.
+- Mais bem avaliadas.
+- Categorias.
+- Tags.
+- Busca.
+- Filtros.
+- Ordenação.
+- Personalidades em destaque.
+
+Página individual
+
+Cada personalidade deverá possuir:
+
+- Nome.
+- Avatar.
+- Banner.
+- Descrição.
+- Autor.
+- Tags.
+- Características.
+- Data de publicação.
+- Quantidade de utilizações.
+- Curtidas.
+- Avaliações.
+- Prévia de conversação sintética.
+- Botão para utilizar.
+- Botão para favoritar.
+- Compartilhamento.
+- Denúncia.
+
+Sistema de publicação
+
+Permita três níveis de visibilidade:
+
+- Privada.
+- Não listada, acessível por link.
+- Pública.
+
+Ao utilizar uma personalidade publicada, o usuário cria sua própria instância independente.
+
+As conversas, memórias, configurações pessoais e arquivos privados do criador nunca serão compartilhados.
+
+Implemente versionamento, atribuição ao autor original e possibilidade de criar variações de personalidades quando permitido pelo autor.
+
+Permita denunciar conteúdo inadequado, violações de privacidade e uso indevido de identidade.
+
+---
+
+13. Integração com Kafox
+
+A integração principal de inteligência artificial deverá utilizar a Kafox.
+
+Referência obrigatória
+
+https://kafox.dev/
+
+Antes de implementar, consulte a documentação atual, modelos disponíveis, preços, limites, formatos de resposta e capacidades multimodais.
+
+A Kafox utiliza uma API compatível com o SDK da OpenAI.
+
+Configuração
+
+KAFOX_API_KEY=
+KAFOX_BASE_URL=https://api.kafox.dev/v1
+KAFOX_DEFAULT_MODEL=kafox-free
+
+Exemplo de inicialização:
+
+import OpenAI from "openai";
+
+export const kafox = new OpenAI({
+  apiKey: process.env.KAFOX_API_KEY,
+  baseURL: process.env.KAFOX_BASE_URL,
+});
+
+Requisitos
+
+- Integração exclusivamente pelo backend.
+- Streaming de respostas.
+- Cancelamento de gerações.
+- Controle de timeout.
+- Tratamento de erros.
+- Rate limiting.
+- Monitoramento de latência.
+- Registro de consumo real.
+- Seleção de modelos por plano.
+- Limites de contexto.
+- Limites de tokens de saída.
+- Fallback configurável.
+- Controle de custos.
+- Processamento multimodal, quando suportado.
+- Validação de respostas estruturadas.
+
+Não invente identificadores de modelos ou endpoints.
+
+Utilize apenas modelos realmente disponíveis no catálogo da Kafox.
+
+Desenvolva uma interface administrativa para cadastrar, habilitar, desabilitar e configurar modelos.
+
+Cada modelo deverá possuir:
+
+- Identificador oficial.
+- Nome de exibição.
+- Descrição.
+- Capacidades.
+- Limite de contexto.
+- Custo de entrada.
+- Custo de saída.
+- Custo de cache, quando aplicável.
+- Planos autorizados.
+- Status.
+- Prioridade de fallback.
+- Limites de utilização.
+
+Utilize modelos econômicos para tarefas simples, como resumos, extração de memórias e classificação de mensagens.
+
+Implemente um orçamento global diário e mensal para impedir custos inesperados.
+
+---
+
+14. Sistema de planos e assinaturas
+
+Implemente um sistema completo de planos, com benefícios e limites aplicados pelo backend.
+
+Configuração inicial sugerida
+
+Benefício| Free| Plus| Premium| Ultimate
+Preço| Grátis| R$ 9,90| R$ 19,90| R$ 39,90
+Duração| Mensal| 30 dias| 30 dias| 30 dias
+Tokens| 150.000| 1.000.000| 3.000.000| 8.000.000
+Namoradas ativas| 1| 3| 10| 30
+Importações mensais| 1| 5| 15| 50
+Memórias persistentes| 50| 250| 1.000| 3.000
+Modelos gratuitos| Sim| Sim| Sim| Sim
+Modelos premium| Não| Selecionados| Sim| Sim
+Publicar personalidades| Sim| Sim| Sim| Sim
+Personalização avançada| Não| Sim| Sim| Sim
+Exportar conversas| Sim| Sim| Sim| Sim
+Mensagens espontâneas| Limitadas| Sim| Sim| Sim
+
+Esses limites são configurações iniciais e deverão ser validados considerando os custos reais dos modelos e do gateway antes da comercialização.
+
+Gerenciamento de planos
+
+O administrador deverá conseguir:
+
+- Criar planos.
+- Editar planos.
+- Desativar planos.
+- Alterar preços.
+- Alterar limites.
+- Adicionar benefícios.
+- Configurar modelos permitidos.
+- Definir duração.
+- Criar planos promocionais.
+- Criar cupons.
+- Conceder assinaturas manualmente.
+- Conceder tokens adicionais.
+- Configurar limites por modelo.
+- Configurar limites de contexto e saída.
+
+Não espalhe valores de planos diretamente pelo código.
+
+Armazene configurações no banco de dados e utilize um serviço centralizado de verificação de benefícios.
+
+Regras de assinatura
+
+- Ativação após confirmação real do pagamento.
+- Expiração automática.
+- Renovação manual por Pix.
+- Histórico de assinaturas.
+- Avisos de vencimento.
+- Upgrade e downgrade.
+- Cancelamento.
+- Cupons de desconto.
+- Retorno automático ao plano gratuito.
+- Preservação de conversas após expiração.
+- Arquivamento de namoradas excedentes, sem exclusão automática.
+- Informações claras sobre renovação e validade.
+
+---
+
+15. Sistema de tokens
+
+Desenvolva um sistema de contabilização real e auditável de tokens.
+
+Não utilize valores aleatórios, contadores fictícios ou estimativas como consumo definitivo quando o provedor disponibilizar dados reais.
+
+Contabilização
+
+Registre:
+
+- Tokens de entrada.
+- Tokens de saída.
+- Tokens de cache.
+- Tokens de raciocínio, quando reportados.
+- Modelo utilizado.
+- Operação executada.
+- Custo real ou estimado, devidamente identificado.
+- Data e horário.
+- Identificador da requisição.
+- Usuário responsável.
+
+Evite contabilizar duas vezes tokens já incluídos no total reportado pelo provedor.
+
+Controle de saldo
+
+Antes de realizar uma geração:
+
+1. Verifique o plano ativo.
+2. Verifique se o modelo está autorizado.
+3. Verifique os tokens disponíveis.
+4. Verifique os limites de utilização.
+5. Reserve atomicamente uma quantidade estimada de tokens.
+6. Execute a requisição.
+7. Receba o consumo informado pelo provedor.
+8. Consolide o consumo real.
+9. Libere a reserva excedente.
+10. Atualize o saldo.
+
+Implemente proteção contra condições de corrida, evitando que requisições simultâneas ultrapassem o saldo disponível.
+
+Franquias
+
+- A franquia gratuita é renovada mensalmente.
+- As franquias pagas são renovadas após confirmação do pagamento de um novo período.
+- Tokens não utilizados da franquia mensal não acumulam, salvo configuração explícita.
+- Tokens adicionais adquiridos devem possuir regras de validade próprias.
+- Consuma primeiro os créditos com vencimento mais próximo.
+- Exiba claramente os critérios de cobrança.
+
+Pacotes adicionais
+
+Implemente suporte opcional à aquisição de pacotes extras.
+
+Configuração inicial sugerida:
+
+- 500 mil tokens — R$ 4,90.
+- 1 milhão de tokens — R$ 8,90.
+- 3 milhões de tokens — R$ 19,90.
+
+Os preços devem ser editáveis e depender da validação dos custos reais.
+
+Página de consumo
+
+Apresente:
+
+- Saldo atual.
+- Franquia utilizada.
+- Data de renovação.
+- Histórico de consumo.
+- Consumo diário.
+- Consumo por modelo.
+- Consumo por personagem.
+- Consumo por funcionalidade.
+- Tokens adicionais.
+- Alertas de limite.
+
+Não utilize gráficos decorativos sem dados reais.
+
+---
+
+16. Integração de pagamentos com Z.PAY
+
+Utilize exclusivamente a Z.PAY como gateway inicial de pagamento.
+
+Documentação obrigatória
+
+- https://zpaysolution.com/docs
+- https://zpaysolution.com/sdk.txt
+- https://zpaysolution.com/llms.txt
+
+Leia a documentação completa antes de implementar.
+
+Variáveis de ambiente
+
+ZPAY_CLIENT_ID=
+ZPAY_CLIENT_SECRET=
+ZPAY_WEBHOOK_SECRET=
+ZPAY_SANDBOX=true
+
+Utilize o SDK oficial quando adequado ou implemente um cliente REST centralizado baseado na documentação.
+
+Métodos de pagamento
+
+Priorize Pix:
+
+- QR Code.
+- Código Pix copia e cola.
+- Exibição do valor.
+- Prazo de validade.
+- Confirmação automática.
+- Atualização do status em tempo real.
+
+Fluxo de pagamento
+
+1. O usuário seleciona um plano ou pacote de tokens.
+2. O backend recupera o preço real do banco de dados.
+3. Um pedido interno é criado.
+4. Uma chave de idempotência é gerada e persistida.
+5. A cobrança é criada pela Z.PAY.
+6. O QR Code e código Pix são exibidos.
+7. O sistema aguarda confirmação.
+8. O webhook é recebido e validado.
+9. O pagamento é reconciliado com a cobrança original.
+10. A assinatura ou os créditos são liberados atomicamente.
+11. O usuário recebe uma confirmação.
+12. O pagamento é registrado no histórico.
+
+Segurança financeira
+
+- Nunca confie em valores enviados pelo frontend.
+- Nunca exponha credenciais privadas.
+- Valide assinaturas de webhooks conforme a documentação HTTP oficial.
+- Implemente idempotência em pedidos e webhooks.
+- Impeça pagamentos duplicados.
+- Impeça créditos duplicados.
+- Verifique valor, status e identificador da cobrança.
+- Trate cobranças expiradas.
+- Trate falhas e estornos.
+- Registre eventos financeiros.
+- Implemente reconciliação de pagamentos pendentes.
+- Separe completamente sandbox e produção.
+- Nunca considere HTTP 202 ou status pending como confirmação de pagamento.
+
+Caso o gateway não ofereça cobrança recorrente automática para a modalidade utilizada, implemente renovação manual com geração de um novo Pix.
+
+Não simule suporte a pagamentos recorrentes inexistentes.
+
+Valide previamente se a categoria comercial do produto é aceita pelos provedores utilizados.
+
+Checkout
+
+Desenvolva uma interface de checkout própria, organizada e responsiva.
+
+Exiba:
+
+- Plano selecionado.
+- Benefícios.
+- Valor total.
+- Cupom.
+- QR Code.
+- Código Pix.
+- Tempo restante.
+- Status do pagamento.
+- Confirmação da compra.
+- Opção de voltar para a plataforma.
+
+---
+
+17. Perfis e notificações
+
+Perfis
+
+Cada usuário poderá configurar:
+
+- Avatar.
+- Banner.
+- Username.
+- Nome de exibição.
+- Biografia.
+- Personalidades públicas.
+- Links sociais opcionais.
+- Preferências de privacidade.
+
+Notificações
+
+Implemente notificações relacionadas a:
+
+- Curtidas.
+- Avaliações.
+- Utilização de personalidades.
+- Atualizações.
+- Pagamentos.
+- Vencimento de assinatura.
+- Limites de consumo.
+- Avisos administrativos.
+- Mensagens espontâneas autorizadas.
+
+Permita configurar individualmente os tipos de notificações desejados.
+
+---
+
+18. Painel administrativo
+
+Desenvolva um painel administrativo completo, funcional e visualmente consistente com o restante da plataforma.
+
+Não utilize um template genérico de dashboard sem adaptação.
+
+Visão geral
+
+- Usuários cadastrados.
+- Usuários ativos.
+- Assinaturas ativas.
+- Receita.
+- Custos de IA.
+- Consumo total.
+- Quantidade de personagens.
+- Quantidade de conversas.
+- Pagamentos pendentes.
+- Denúncias pendentes.
+- Disponibilidade das integrações.
+
+Gerenciamento financeiro
+
+- Pagamentos confirmados.
+- Pagamentos pendentes.
+- Pagamentos expirados.
+- Estornos.
+- Receita por período.
+- Receita por plano.
+- Custos por modelo.
+- Taxas do gateway.
+- Margem estimada.
+- Cupons.
+- Assinaturas.
+- Créditos adicionais.
+
+Gerenciamento de inteligência artificial
+
+- Modelos disponíveis.
+- Preços por milhão de tokens.
+- Utilização por modelo.
+- Latência.
+- Taxa de erros.
+- Disponibilidade.
+- Limites diários.
+- Limites mensais.
+- Orçamento global.
+- Ativação e desativação de modelos.
+- Configuração de fallback.
+
+Permissões administrativas
+
+Implemente RBAC com os seguintes papéis:
+
+- User.
+- Moderator.
+- Admin.
+- Owner.
+
+Somente o proprietário deverá possuir acesso às configurações financeiras críticas, credenciais, integrações e permissões superiores.
+
+Credenciais não devem ser exibidas integralmente nem mesmo na interface administrativa.
+
+Todas as ações administrativas relevantes deverão gerar logs de auditoria.
+
+---
+
+19. Banco de dados
+
+Modele adequadamente os relacionamentos e índices.
+
+Entidades sugeridas:
+
+- users
+- sessions
+- accounts
+- user_preferences
+- roles
+- companions
+- personalities
+- personality_versions
+- personality_imports
+- personality_publications
+- personality_likes
+- personality_reviews
+- favorites
+- conversations
+- messages
+- memories
+- memory_embeddings
+- ai_models
+- ai_requests
+- token_transactions
+- token_reservations
+- token_wallets
+- plans
+- plan_features
+- subscriptions
+- subscription_periods
+- orders
+- payments
+- payment_events
+- token_packages
+- coupons
+- coupon_redemptions
+- notifications
+- reports
+- moderation_actions
+- audit_logs
+- system_settings
+
+Utilize migrations reais, constraints, índices, chaves estrangeiras e transações.
+
+Evite estruturas frágeis ou dependência de arquivos JSON como banco de dados principal.
+
+---
+
+20. Segurança, privacidade e moderação
+
+Implemente segurança desde o início do projeto.
+
+- Autorização no backend.
+- Controle de acesso por recurso.
+- Proteção contra XSS.
+- Proteção contra CSRF quando aplicável.
+- Proteção contra SQL Injection.
+- Rate limiting.
+- Validação de uploads.
+- Limites de requisições.
+- Validação de schemas.
+- Proteção contra prompt injection.
+- Isolamento entre contas.
+- URLs privadas e temporárias para arquivos sensíveis.
+- Criptografia adequada.
+- Minimização de dados.
+- Logs sem informações privadas desnecessárias.
+- Gestão de segredos por variáveis de ambiente.
+- Denúncias e moderação.
+- Exclusão e exportação de dados.
+
+Conversas privadas não deverão ser disponibilizadas indiscriminadamente para administradores ou moderadores.
+
+Defina políticas de retenção e acesso excepcional auditado.
+
+Implemente procedimentos compatíveis com os requisitos aplicáveis da LGPD, incluindo transparência sobre o processamento de dados por provedores externos.
+
+Não permita personagens menores de idade em contextos românticos, imitações abusivas de pessoas reais, assédio ou divulgação de informações privadas.
+
+---
+
+21. Hospedagem e infraestrutura
+
+Priorize uma infraestrutura econômica.
+
+O projeto deverá ser compatível com:
+
+- Hospedagem tradicional Node.js.
+- Docker.
+- VPS.
+- Serviços compatíveis com Next.js.
+- PostgreSQL gerenciado ou local.
+- Cloudflare R2.
+
+Caso seja adotada a infraestrutura Cloudflare para a aplicação, verifique a compatibilidade real do Next.js, streaming, bibliotecas Node.js, tarefas agendadas e conexões com banco de dados.
+
+Não presuma que todas as funcionalidades do Next.js funcionam em hospedagem estática.
+
+Implemente:
+
+- Health checks.
+- Logs estruturados.
+- Monitoramento de falhas.
+- Backups.
+- Migrações.
+- Configuração por ambiente.
+- Separação entre desenvolvimento e produção.
+- Limites de orçamento.
+- Tarefas agendadas para expiração de assinaturas e manutenção.
+
+---
+
+22. Open source e documentação
+
+O projeto deverá ser integralmente disponibilizado em um repositório público no GitHub.
+
+Arquivos obrigatórios
+
+README.md
+LICENSE
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+CHANGELOG.md
+ARCHITECTURE.md
+.env.example
+.gitignore
+Dockerfile
+docker-compose.yml
+
+Documentação
+
+Inclua:
+
+- Apresentação do projeto.
+- Funcionalidades.
+- Screenshots reais.
+- Instalação local.
+- Configuração de ambiente.
+- Configuração da Kafox.
+- Configuração da Z.PAY.
+- Configuração de armazenamento.
+- Estrutura do projeto.
+- Arquitetura dos motores de IA.
+- Documentação do sistema de tokens.
+- Documentação do sistema financeiro.
+- Guia de contribuição.
+- Instruções de deploy.
+- Limitações conhecidas.
+- Licenças e atribuições de componentes externos.
+
+Utilize licença MIT, desde que seja compatível com todas as dependências e componentes incorporados.
+
+Nunca publique credenciais, tokens de API, dados pessoais ou conversas reais no repositório.
+
+---
+
+23. Testes e qualidade
+
+Implemente testes para os fluxos críticos.
+
+Testes obrigatórios
+
+- Cadastro e autenticação.
+- Criação de personagens.
+- Importação de conversas.
+- Isolamento de memórias.
+- Publicação de personalidades.
+- Streaming de mensagens.
+- Consumo de tokens.
+- Reservas concorrentes.
+- Limites de planos.
+- Criação de pagamentos.
+- Webhooks inválidos.
+- Webhooks duplicados.
+- Confirmação de pagamentos.
+- Expiração de assinaturas.
+- Downgrade.
+- Permissões administrativas.
+- Exclusão de conta.
+
+Utilize testes unitários, integração e testes end-to-end.
+
+Adicione GitHub Actions para executar lint, typecheck, testes e build.
+
+O projeto deverá compilar corretamente e estar livre de erros críticos antes de ser considerado concluído.
+
+---
+
+24. Funcionalidades adicionais
+
+Após concluir os sistemas essenciais, considere implementar:
+
+- Mensagens de voz.
+- Chamadas de voz.
+- Vozes sintéticas personalizadas, sem clonagem não autorizada.
+- Figurinhas.
+- PWA instalável.
+- Integração com Discord.
+- Notificações push.
+- Importação e exportação de personalidades.
+- Personalização de temas.
+- Wallpapers de conversas.
+- API pública documentada.
+- Sistema de extensões.
+- Suporte a provedores alternativos de IA para self-hosting.
+
+Não priorize essas funcionalidades em detrimento da estabilidade do sistema principal.
+
+---
+
+25. Ordem de desenvolvimento
+
+Fase 1 — Fundação
+
+- Pesquisa de referências.
+- Identidade visual.
+- Design system.
+- Arquitetura.
+- Banco de dados.
+- Autenticação.
+- Estrutura de navegação.
+
+Fase 2 — Funcionalidade principal
+
+- Criação de namoradas.
+- Personality Engine.
+- Integração com Kafox.
+- Chat.
+- Streaming.
+- Memory Engine.
+
+Fase 3 — Diferencial
+
+- Importação de conversas.
+- OCR e análise multimodal.
+- Extração de padrões de escrita.
+- Revisão de personalidades.
+- Behavior Engine.
+
+Fase 4 — Monetização
+
+- Planos.
+- Tokens.
+- Z.PAY.
+- Checkout.
+- Assinaturas.
+- Histórico financeiro.
+
+Fase 5 — Comunidade
+
+- Publicação.
+- Exploração.
+- Perfis.
+- Favoritos.
+- Avaliações.
+- Moderação.
+
+Fase 6 — Finalização
+
+- Painel administrativo.
+- Segurança.
+- Testes.
+- Otimização.
+- Documentação.
+- Deploy.
+- Publicação no GitHub.
+
+A entrega para a competição deverá ocorrer até 24 de dezembro de 2026. Reserve tempo suficiente para testes e correções.
+
+---
+
+26. Instruções finais ao desenvolvedor
+
+Não entregue uma demonstração superficial, landing page isolada ou conjunto de páginas estáticas.
+
+Não utilize botões sem funcionalidades.
+
+Não utilize dados fictícios em produção.
+
+Não simule integrações que deveriam funcionar de verdade.
+
+Não invente endpoints, métodos ou recursos de APIs externas.
+
+Não implemente componentes visualmente genéricos apenas para concluir rapidamente.
+
+Pesquise antes de desenvolver. Analise referências reais. Pense na estrutura, experiência, comportamento e finalidade de cada componente.
+
+Utilize componentes de qualidade disponíveis em bibliotecas como 21st.dev, adaptando-os ao design system e à iconografia Iconsax.
+
+Cada funcionalidade deverá possuir backend, validação, persistência, controle de permissões e tratamento de erros quando aplicável.
+
+Quando alguma integração depender de credenciais ainda não fornecidas, implemente sua estrutura completa, documente o requisito e utilize ambientes de testes claramente identificados.
+
+Mantenha a arquitetura modular e evite arquivos gigantescos.
+
+Priorize qualidade, originalidade, segurança, desempenho e experiência do usuário.
+
+O objetivo final é desenvolver uma plataforma de namoradas virtuais que seja competitiva como produto real e tecnicamente relevante como projeto open source.
+
+O grande diferencial não deverá ser simplesmente conversar com uma inteligência artificial, mas a capacidade de criar personalidades fictícias únicas, importar estilos de comunicação autorizados, manter memórias persistentes e compartilhar personalidades com uma comunidade.
+
+Comece pela pesquisa, arquitetura e definição do design system. Em seguida, implemente efetivamente o projeto, seguindo as fases apresentadas.

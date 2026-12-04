@@ -1,0 +1,97 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      BETTER_AUTH_SECRET: ci-build-only-placeholder-secret-123456789
+      BETTER_AUTH_URL: http://127.0.0.1:3000
+      MONGODB_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
+      MONGODB_DB: companion_ci
+      ZPAY_ENABLED: 'false'
+      SMOKE_TEST_INSTANCE: 'true'
+      SMOKE_AI_FIXTURE: 'true'
+      SMOKE_VISION_FIXTURE: 'true'
+      SMOKE_SCHEDULE_FIXTURE: 'true'
+      SMOKE_EMBEDDINGS_FIXTURE: 'true'
+      MEMORY_EMBEDDINGS_DIR: ./data/models
+      MAINTENANCE_SECRET: ci-only-chat-maintenance-secret-123456789
+      KAFOX_VISION_MODEL: fixture/vision
+      KAFOX_API_KEY: smoke-kafox-fixture
+      KAFOX_BASE_URL: http://127.0.0.1:3059/v1
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-por tesseract-ocr-eng
+      - run: npm run lint
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.MEMORY_EMBEDDINGS_DIR }}
+          key: companion-e5-small-761b726
+      - run: npm run memory:setup
+      - run: npm run typecheck
+      - run: npm test
+      - name: MongoDB replica set
+        run: |
+          docker run -d --name companion-mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 40); do
+            if docker exec companion-mongo mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' | grep -q 1; then break; fi
+            sleep 2
+          done
+          docker exec companion-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for i in $(seq 1 40); do
+            if docker exec companion-mongo mongosh --quiet --eval 'db.hello().isWritablePrimary' | grep -q true; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: npm run db:setup
+      - run: node tests/fixtures/seed-vision.mjs
+      - run: npm run build
+      - name: HTTP and browser tests against production build
+        run: |
+          node tests/fixtures/kafox-server.mjs &
+          fixture_pid=$!
+          trap 'kill "$fixture_pid" "${app_pid:-}" "${smtp_pid:-}" 2>/dev/null || true' EXIT
+          start_app() {
+            node node_modules/next/dist/bin/next start --hostname 127.0.0.1 >> /tmp/companion-server.log 2>&1 &
+            app_pid=$!
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:3000/api/health; then return 0; fi
+              sleep 2
+            done
+            return 1
+          }
+          start_app
+          npm run test:smoke
+          kill "$app_pid"
+          wait "$app_pid" || true
+          start_app
+          npm run test:browser
+          kill "$app_pid"
+          wait "$app_pid" || true
+          start_app
+          export SMOKE_FINANCE_TAG="$(node -p 'require("node:crypto").randomBytes(5).toString("hex")')"
+          OWNER_USER_ID="$(node scripts/smoke-refunds.mjs prepare)"
+          kill "$app_pid"
+          wait "$app_pid" || true
+          export OWNER_USER_ID ZPAY_ENABLED=true ZPAY_SANDBOX=true BILLING_TEST_INSTANCE=true
+          start_app
+          SMOKE_FINANCE_BROWSER=true node scripts/smoke-refunds.mjs
+          kill "$app_pid"
+          wait "$app_pid" || true
+          export SMOKE_SMTP_DIR="$(mktemp -d)"
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj /CN=localhost -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -keyout "$SMOKE_SMTP_DIR/key.pem" -out "$SMOKE_SMTP_DIR/cert.pem" 2>/dev/null
+          export NODE_EXTRA_CA_CERTS="$SMOKE_SMTP_DIR/cert.pem"
+          export SMTP_HOST=127.0.0.1 SMTP_PORT=3061 SMTP_USER=fixture-mail SMTP_PASSWORD=fixture-mail-password SMTP_FROM=sender@example.com ZPAY_ENABLED=false
+          node tests/fixtures/mail-server.mjs &
+          smtp_pid=$!
+          start_app
+          node scripts/smoke-mail.mjs
+      - name: Server logs
+        if: failure()
+        run: cat /tmp/companion-server.log 2>/dev/null || true

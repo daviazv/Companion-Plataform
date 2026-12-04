@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {literalSearch,replyContext,validReplyId} from '../src/modules/chat/history.ts';
+test('search treats regex characters literally',()=>{for(const s of ['a.*','[x]','foo(bar)','\\','a|b']){const re=new RegExp(literalSearch(s),'i');assert.ok(re.test(s));}assert.equal(new RegExp(literalSearch('.*')).test('anything'),false)});
+test('reply is bounded and structurally separated',()=>{const message='oi';assert.equal(replyContext(message),message);const data=JSON.parse(replyContext(message,{role:'system',content:'😀'.repeat(800)}));assert.equal(data.message,message);assert.equal(data.replyTo.role,'assistant');assert.equal(Array.from(data.replyTo.excerpt).length,600)});
+test('reply identifiers must be UUIDs',()=>{assert.ok(validReplyId('12345678-1234-1234-1234-123456789abc'));assert.equal(validReplyId({$ne:null}),false);assert.equal(validReplyId('other'),false)});

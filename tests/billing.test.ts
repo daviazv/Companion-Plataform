@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createHmac} from 'node:crypto';import {verifySignature,matchesPaid} from '../src/modules/billing/verification.ts';
+const time='1790000000',raw='{"event":"payment.paid"}',secret='test-only',sig=createHmac('sha256',secret).update(time+'.'+raw).digest('hex');
+test('accepts authentic fresh webhook',()=>assert.equal(verifySignature(raw,time,sig,secret,Number(time)),true));
+test('rejects tampering, stale timestamp and invalid signature',()=>{assert.equal(verifySignature(raw+' ',time,sig,secret,Number(time)),false);assert.equal(verifySignature(raw,time,sig,secret,Number(time)+301),false);assert.equal(verifySignature(raw,time,'bad',secret,Number(time)),false);});
+test('only exact paid Pix reconciles',()=>{const p={paymentId:'id',status:'paid',amount:9.9,paymentMethod:'pix'};assert.equal(matchesPaid(p,'id',990),true);for(const x of [{...p,status:'pending'},{...p,amount:9},{...p,paymentId:'different'},{...p,paymentMethod:'card'}])assert.equal(matchesPaid(x,'id',990),false);});

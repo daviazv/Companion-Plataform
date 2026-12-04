@@ -1,0 +1,1 @@
+export function normalizeTags(values:string[]):string[]{return [...new Set(values.map(v=>v.normalize('NFKC').trim().toLowerCase()).filter(v=>v.length>0&&v.length<=32&&/^[\p{L}\p{N} _-]+$/u.test(v)))].slice(0,8);}

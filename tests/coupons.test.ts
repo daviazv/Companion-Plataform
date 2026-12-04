@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeCoupon,discountedPrice,couponAvailable} from '../src/modules/billing/coupons.ts';
+test('normalizes coupon and rejects operators',()=>{assert.equal(normalizeCoupon('  promo-20 '),'PROMO-20');assert.throws(()=>normalizeCoupon('$where'));});
+test('discounts integer cents without zero payment',()=>{assert.equal(discountedPrice(990,20),792);assert.equal(discountedPrice(999,15),850);assert.equal(discountedPrice(1,90),1);assert.throws(()=>discountedPrice(990,100));});
+test('rejects exhausted, disabled and expired coupons',()=>{const now=new Date('2026-12-03'),c={enabled:true,expires_at:new Date('2026-12-24'),allocated:0,max_uses:1};assert.equal(couponAvailable(c,now),true);assert.equal(couponAvailable({...c,allocated:1},now),false);assert.equal(couponAvailable({...c,enabled:false},now),false);assert.equal(couponAvailable({...c,expires_at:now},now),false);});

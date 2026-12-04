@@ -1,0 +1,1 @@
+import {staff} from '@/modules/admin/access';import {permits} from '@/modules/admin/roles';import {redirect} from 'next/navigation';import Admin from './panel';export const dynamic='force-dynamic';export default async function Page(){const s=await staff();if(!s||!permits(s.role,'moderator'))redirect('/workspace');return <Admin/>;}

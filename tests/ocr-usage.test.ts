@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {imageFormat,recognize} from '../src/engines/import/ocr.ts';import {estimateReservation} from '../src/modules/usage/estimate.ts';import {readFile} from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+test('valida assinatura de imagem',()=>{assert.equal(imageFormat(Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0])),'png');assert.equal(imageFormat(Buffer.from('not an image')),null);});
+test('reserva estima bytes sem confundir com consumo real',()=>{assert.equal(estimateReservation('é',500),1016);assert.ok(estimateReservation('😀',500)>estimateReservation('a',500));});
+test('OCR reconhece imagem sintética', {skip:spawnSync('tesseract',['--list-langs'],{encoding:'utf8'}).stdout?.includes('por')!==true},async()=>{const file=await readFile(new URL('./fixtures/ocr.png',import.meta.url));assert.match(await recognize(file),/Olá|Ola/i);});

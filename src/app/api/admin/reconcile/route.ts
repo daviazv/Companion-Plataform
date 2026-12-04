@@ -1,0 +1,8 @@
+import { sameOrigin } from '@/modules/security/origin';
+import {staff} from '@/modules/admin/access';
+import {col,insert} from '@/database';
+import {billingMode} from '@/integrations/zpay/client';
+import {reconcile,publicOrder} from '@/modules/billing/service';
+import {reconciliationFilter} from '@/modules/billing/reconcile-policy';
+export async function GET(){const s=await staff();if(s?.role!=='owner')return new Response(null,{status:403});try{const filter=reconciliationFilter(billingMode());const rows=await col('billing_orders').find(filter).sort({created_at:1}).limit(50).toArray();return Response.json({enabled:true,orders:rows.map(o=>{const p=publicOrder(o);return {id:p.id,kind:p.kind,plan:p.plan,price:p.price,status:p.status,createdAt:p.createdAt}})},{headers:{'Cache-Control':'no-store'}});}catch{return Response.json({enabled:false,orders:[]},{headers:{'Cache-Control':'no-store'}});}}
+export async function POST(r:Request){const s=await staff();if(s?.role!=='owner'||!sameOrigin(r))return new Response(null,{status:403});const body=await r.json().catch(()=>null);if(typeof body?.id!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.id)))return new Response(null,{status:400});try{const row=await col('billing_orders').findOne({...reconciliationFilter(billingMode()),id:body.id});if(!row)return new Response(null,{status:404});const result=await reconcile(row.id);await insert('audit_logs',{actor:s.id,action:'reconcile',target:row.id,details:{status:result?.status}});return Response.json({status:result?.status});}catch{return new Response('Não foi possível reconciliar a cobrança.',{status:502});}}

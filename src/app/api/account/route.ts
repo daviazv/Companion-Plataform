@@ -1,0 +1,5 @@
+import { sameOrigin } from '@/modules/security/origin';
+import {col} from '@/database';import {session} from '@/modules/auth/session';import {z} from 'zod';
+const schema=z.object({displayName:z.string().trim().min(2).max(60),bio:z.string().trim().max(500),public:z.boolean(),notifications:z.object({favorite:z.boolean(),review:z.boolean(),use:z.boolean()})});
+export async function GET(){const s=await session();if(!s)return new Response(null,{status:401});const p=await col('user_profiles').findOne({owner_id:s.user.id},{projection:{_id:0,owner_id:0}});return Response.json({id:s.user.id,displayName:s.user.name,bio:'',public:false,notifications:{favorite:true,review:true,use:true},...p},{headers:{'Cache-Control':'no-store'}});}
+export async function PUT(r:Request){const s=await session();if(!s)return new Response(null,{status:401});if(!sameOrigin(r))return new Response(null,{status:403});const p=schema.safeParse(await r.json().catch(()=>null));if(!p.success)return new Response('Dados inválidos',{status:400});await col('user_profiles').updateOne({owner_id:s.user.id},{$set:p.data},{upsert:true});return Response.json({ok:true});}
