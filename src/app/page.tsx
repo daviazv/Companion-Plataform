@@ -4,7 +4,7 @@ import { brand } from '@/config/brand';
 export default function Home() {
   return <main className="companion-home">
     <header className="home-header">
-      <Link className="wordmark" href="/">{brand.name.toLowerCase()}.</Link>
+      <Link className="wordmark" href="/"><span className="brand-mark" aria-hidden="true">c</span>{brand.name}</Link>
       <nav aria-label="Navegação principal">
         <Link href="/explore">Explorar</Link>
         <Link href="/plans">Planos</Link>
@@ -13,7 +13,7 @@ export default function Home() {
     </header>
     <section className="home-intro">
       <div>
-        <h1>Uma personagem sua. <em>Um papo do seu jeito.</em></h1>
+        <h1>Uma personagem sua.<br/><em>Um papo do seu jeito.</em></h1>
         <p>Invente alguém, escolha como ela fala e veja a conversa tomar forma. Você decide o que fica na memória dela.</p>
         <div className="home-actions">
           <Link className="primary" href="/workspace">Criar personagem</Link>
@@ -21,6 +21,7 @@ export default function Home() {
         </div>
       </div>
       <figure className="home-conversation">
+        <div className="home-preview-bar"><span>Conversas</span><span>Companion</span></div>
         <div className="home-conversation-title">
           <span className="home-avatar" aria-hidden="true">L</span>
           <div><strong>Lia</strong><small>Personagem de IA</small></div>

@@ -5,7 +5,7 @@ import { replyBubbles } from '@/modules/chat/reply-bubbles';
 import {ChatAttachmentPicker,ChatAttachmentPreview,ChatAttachmentImage,imageBase64} from './chat-attachment';
 import type {CheckIn} from '@/engines/behavior/check-in';
 import type {Narrative} from '@/engines/behavior/narrative';
-import {ChatTools} from "./chat-tools";import type {Routine} from "@/engines/behavior/routine";import {NotificationsPanel} from "./notifications-panel";import {ProfileCircle} from "iconsax-react";import {CharacterImage} from "./character-images";import Link from "next/link";import {PublicationPanel} from "./publication-panel";import {Discover} from "iconsax-react";import {BillingPanel} from "./billing-panel";import {UsagePanel} from "./usage-panel";import {PersonalityPanel} from "./personality-panel";import {MemoryPanel} from "./memory-panel";import {ImportPanel} from "./import-panel";import {useCallback,useEffect,useLayoutEffect,useState,useRef} from 'react';import {Add,Message,Send2,Sun1,ArrowLeft,Logout,Setting2,People,SearchNormal,More} from 'iconsax-react';import * as Dialog from '@radix-ui/react-dialog';import {createAuthClient} from 'better-auth/react';type C={created_at?:string;narrativeEvent?:NarrativeEventId|null;consecutiveReplies?:boolean;checkIn?:CheckIn;pinned?:boolean;archived?:boolean;routine?:Routine;narrative?:Narrative;id:string;name:string;age:number;profile:{description:string}};type M={consecutive?:boolean;kind?:'check-in';image?:boolean;edited_at?:string;reply_to?:string;reply_excerpt?:string;reaction?:'like'|'love'|'laugh'|null;id?:string;created_at?:string;role:string;content:string};export default function Workspace({name,staff,initialGroups}:{name:string;staff:boolean;initialGroups:boolean}){const [search,Search]=useState(''),[messageSearch,MS]=useState(''),[historyLoading,HL]=useState(false);const [mutation,Mutation]=useState<{message:M;remove:boolean}|null>(null),[editDraft,EditDraft]=useState(''),[mutationBusy,MutationBusy]=useState(false);const [attachment,attach]=useState<File|null>(null);
+import {ChatTools} from "./chat-tools";import type {Routine} from "@/engines/behavior/routine";import {NotificationsPanel} from "./notifications-panel";import {CharacterImage} from "./character-images";import Link from "next/link";import {PublicationPanel} from "./publication-panel";import {Discover} from "iconsax-react";import {BillingPanel} from "./billing-panel";import {UsagePanel} from "./usage-panel";import {PersonalityPanel} from "./personality-panel";import {MemoryPanel} from "./memory-panel";import {ImportPanel} from "./import-panel";import {useCallback,useEffect,useLayoutEffect,useState,useRef} from 'react';import {Add,Send2,Sun1,ArrowLeft,Logout,Setting2,People,SearchNormal,More} from 'iconsax-react';import * as Dialog from '@radix-ui/react-dialog';import {createAuthClient} from 'better-auth/react';type C={created_at?:string;narrativeEvent?:NarrativeEventId|null;consecutiveReplies?:boolean;checkIn?:CheckIn;pinned?:boolean;archived?:boolean;routine?:Routine;narrative?:Narrative;id:string;name:string;age:number;profile:{description:string}};type M={consecutive?:boolean;kind?:'check-in';image?:boolean;edited_at?:string;reply_to?:string;reply_excerpt?:string;reaction?:'like'|'love'|'laugh'|null;id?:string;created_at?:string;role:string;content:string};export default function Workspace({name,staff,initialGroups}:{name:string;staff:boolean;initialGroups:boolean}){const [search,Search]=useState(''),[messageSearch,MS]=useState(''),[historyLoading,HL]=useState(false);const [mutation,Mutation]=useState<{message:M;remove:boolean}|null>(null),[editDraft,EditDraft]=useState(''),[mutationBusy,MutationBusy]=useState(false);const [attachment,attach]=useState<File|null>(null);
 const [imageConsent,setImageConsent]=useState(false);
 const [vision,setVision]=useState(false);
 function chooseAttachment(file:File|null){attach(file);setImageConsent(false);}
@@ -206,13 +206,8 @@ const entries = [
 const filters = [{ key: 'all', label: 'Todas' }, { key: 'characters', label: 'Personagens' },
   { key: 'groups', label: 'Grupos' }, { key: 'archived', label: 'Arquivo' }] as const;
 
-return <main className={'workspace chat-refresh unified-workspace '+(active || selectedGroup ? 'has-active' : '')}><nav><strong>c.</strong><button title="Conversas" disabled={busy} onClick={()=>{selected.current="";A(null);setSelectedGroup(null);setFilter('all');}}><Message size={24} color="currentColor" variant="Linear"/></button><ImportPanel vision={vision} onStyle={style=>{D(d=>({...d,style}));S(0);O(true);}}/><Link href="/explore" aria-label="Explorar comunidade" title="Explorar comunidade"><Discover size={24} color="currentColor" variant="Linear"/></Link><UsagePanel/><BillingPanel/><NotificationsPanel onConversation={id=>{
- const companion=list.find(item=>item.id===id);
- if(!companion||busy)return false;
- setFilter(companion.archived ? 'archived' : 'all');
- void choose(companion);
- return true;
-}}/><Link href="/settings" aria-label="Configurações da conta" title="Configurações da conta"><ProfileCircle size={24} color="currentColor" variant="Linear"/></Link>{staff&&<Link href="/dashboard/admin" aria-label="Administração" title="Administração"><Setting2 size={24} color="currentColor" variant="Linear"/></Link>}<div className="spacer"/><button title="Alternar tema" onClick={()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('companion-theme',dark?'dark':'light')}catch{}}}><Sun1 size={24} color="currentColor" variant="Linear"/></button><button title="Sair" onClick={async()=>{await createAuthClient().signOut();location.href='/';}}><Logout size={24} color="currentColor" variant="Linear"/></button></nav><aside className="inbox-sidebar">
+return <main className={'workspace chat-refresh unified-workspace '+(active || selectedGroup ? 'has-active' : '')}><aside className="inbox-sidebar">
+  <div className="workspace-brand"><Link href="/" aria-label="Página inicial do Companion"><span className="brand-mark" aria-hidden="true">c</span> Companion</Link></div>
   <div className="sidehead"><h1>Conversas</h1>
     <details className="new-conversation">
       <summary aria-label="Nova conversa"><Add size={22} color="currentColor"/><span>Nova</span></summary>
@@ -238,7 +233,16 @@ return <main className={'workspace chat-refresh unified-workspace '+(active || s
         <span className="group-icon"><People size={21} color="currentColor"/></span><span><b>{entry.name}</b><small>{entry.group.invitation ? 'Convite pendente' : 'Grupo · ' + entry.group.count + (entry.group.count === 1 ? ' participante' : ' participantes')}</small></span>
       </button>)}
   </div>
-  <div className="account">{name}</div>
+  <div className="workspace-side-footer">
+    <nav className="workspace-utilities" aria-label="Ferramentas da conta"><ImportPanel vision={vision} onStyle={style=>{D(d=>({...d,style}));S(0);O(true);}}/><Link href="/explore" aria-label="Explorar comunidade" title="Explorar comunidade"><Discover size={24} color="currentColor" variant="Linear"/></Link><UsagePanel/><BillingPanel/><NotificationsPanel onConversation={id=>{
+ const companion=list.find(item=>item.id===id);
+ if(!companion||busy)return false;
+ setFilter(companion.archived ? 'archived' : 'all');
+ void choose(companion);
+ return true;
+}}/>{staff&&<Link href="/dashboard/admin" aria-label="Administração" title="Administração"><Setting2 size={24} color="currentColor" variant="Linear"/></Link>}<button title="Alternar tema" onClick={()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('companion-theme',dark?'dark':'light')}catch{}}}><Sun1 size={24} color="currentColor" variant="Linear"/></button><button title="Sair" onClick={async()=>{await createAuthClient().signOut();location.href='/';}}><Logout size={24} color="currentColor" variant="Linear"/></button></nav>
+    <Link href="/settings" className="workspace-account" title="Configurações da conta"><span aria-hidden="true">{name.trim().slice(0, 1).toLocaleUpperCase('pt-BR')}</span><b>{name}</b><small>Conta</small></Link>
+  </div>
 </aside>
 <section className="chat unified-chat">
 {selectedGroup ? selectedGroup.invitation ? <div className="inbox-invitation">
@@ -295,7 +299,20 @@ return <div key={m.id ?? i} className={'message-row ' + m.role}>
 </div>})}
 {busy && !historyLoading && messages.at(-1)?.role === 'user' && <div className="message-row assistant"><div className="bubble assistant"><span className="typing-dots" role="status" aria-label="Aguardando resposta"><i/><i/><i/></span></div></div>}
 </div></div>{reply&&<div className="reply-preview"><div><small>Respondendo à mensagem</small><p>{reply.content||(reply.image?'Imagem anexada':'')}</p></div><button onClick={()=>R(null)} aria-label="Cancelar resposta">Cancelar</button></div>}{attachment&&!busy&&!active.archived&&<ChatAttachmentPreview file={attachment} consent={imageConsent} onConsent={setImageConsent} onRemove={()=>chooseAttachment(null)}/>}
-<form className="composer" onSubmit={e=>{e.preventDefault();void send()}}>{vision&&!busy&&<ChatAttachmentPicker disabled={Boolean(active.archived||historyLoading)} onChange={chooseAttachment} onError={E}/>}<input aria-label="Mensagem" placeholder={active.archived?"Conversa arquivada":"Escreva uma mensagem"} disabled={active.archived||historyLoading||busy} value={text} onChange={e=>T(e.target.value)} maxLength={4000}/>{busy?<button type="button" onClick={()=>abort.current?.abort()}>Parar</button>:<button className="send" disabled={(!text.trim()&&!attachment)||Boolean(attachment&&!imageConsent)||historyLoading||active.archived} aria-label="Enviar"><Send2 size={24} color="currentColor" variant="Linear"/></button>}</form></>:<div className="empty"><Message size={40} color="currentColor" variant="Linear"/><h2>Abra uma conversa</h2><p>Escolha alguém na lista ou crie uma personagem.</p><button className="primary" onClick={()=>{S(0);O(true)}}>Criar personagem</button></div>}{error&&<p className="error" role="alert">{error}</p>}</section>
+<form className="composer" onSubmit={e=>{e.preventDefault();void send()}}>{vision&&!busy&&<ChatAttachmentPicker disabled={Boolean(active.archived||historyLoading)} onChange={chooseAttachment} onError={E}/>}<textarea aria-label="Mensagem" rows={1} placeholder={active.archived ? "Conversa arquivada" : "Escreva uma mensagem"} disabled={active.archived || historyLoading || busy} value={text} onChange={event=>T(event.target.value)} onKeyDown={event=>{
+  if(event.key==='Enter' && !event.shiftKey && !event.nativeEvent.isComposing && !window.matchMedia('(pointer: coarse)').matches) {
+    event.preventDefault();
+    void send();
+  }
+}} maxLength={4000}/>{busy?<button type="button" onClick={()=>abort.current?.abort()}>Parar</button>:<button className="send" disabled={(!text.trim()&&!attachment)||Boolean(attachment&&!imageConsent)||historyLoading||active.archived} aria-label="Enviar"><Send2 size={24} color="currentColor" variant="Linear"/></button>}</form></>:<div className="workspace-start">
+  <span className="brand-mark" aria-hidden="true">c</span>
+  <h2>Com quem vamos conversar?</h2>
+  <p>Retome uma conversa ou comece uma nova.</p>
+  <div className="workspace-start-actions">
+    <button className="primary" onClick={()=>{S(0);O(true);}}>Criar personagem</button>
+    <button className="button-secondary" onClick={()=>{setGroupError('');setNewGroup(true);}}>Criar grupo</button>
+  </div>
+</div>}{error&&<p className="error" role="alert">{error}</p>}</section>
 <Dialog.Root open={newGroup} onOpenChange={open=>{if(!groupBusy)setNewGroup(open);}}>
   <Dialog.Portal><Dialog.Overlay className="overlay"/>
     <Dialog.Content className="dialog dialog-compact">
